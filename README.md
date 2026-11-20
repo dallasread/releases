@@ -75,3 +75,19 @@ Each script has a `*.test.sh` beside it. Run all of them with:
 ```sh
 for test in bin/*.test.sh; do sh "$test"; done
 ```
+
+## Secrets
+
+`bin/set-secrets.sh` sets the secrets above on each app's repo.
+It reads the files that the environment names and asks for the `.p12` passwords.
+It checks every input before it sets a secret.
+
+```sh
+DEVELOPER_ID_P12=~/Desktop/developer-id.p12 \
+API_KEY_P8=~/private_keys/AuthKey_<key id>.p8 API_ISSUER=<issuer id> \
+DISTRIBUTION_P12=~/Desktop/distribution.p12 \
+  bin/set-secrets.sh dallasread/biz
+```
+
+Each input is optional. Name one or more repos, or name none to set every repo in the script.
+Add a new app's repo to the list in the script.
