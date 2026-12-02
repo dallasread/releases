@@ -54,8 +54,8 @@ has "dallasread/biz APPLE_DISTRIBUTION_P12_PASSWORD dist-pw"
 
 # Only the Developer ID, every repo; the updater key goes to 66 Scripts alone.
 (DEVELOPER_ID_P12=$tmp/devid.p12 run 'devid-pw\n' >/dev/null 2>&1) || fail "the Developer ID on every repo"
-count 13
-for repo in followalong/www.followalong.com dallasread/app.66scripts.com Dev-Review-Inc/dev.review dallasread/biz; do
+count 16
+for repo in followalong/www.followalong.com dallasread/app.66scripts.com Dev-Review-Inc/dev.review dallasread/biz dallasread/app.togetherprogress.com; do
   has "$repo APPLE_SIGNING_IDENTITY $name"
 done
 has "dallasread/app.66scripts.com TAURI_SIGNING_PRIVATE_KEY updater key"

@@ -14,7 +14,8 @@ updater=$HOME/.config/66scripts/updater.key
 repos='followalong/www.followalong.com followalong
 dallasread/app.66scripts.com dallasread updater
 Dev-Review-Inc/dev.review dallasread
-dallasread/biz dallasread'
+dallasread/biz dallasread
+dallasread/app.togetherprogress.com dallasread'
 
 [ -n "$DEVELOPER_ID_P12$API_KEY_P8$DISTRIBUTION_P12" ] || fail "set DEVELOPER_ID_P12, API_KEY_P8 or DISTRIBUTION_P12"
 for repo in "$@"; do
