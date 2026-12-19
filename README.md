@@ -12,7 +12,7 @@ It builds the iOS app and uploads it to TestFlight.
 
 - Input `project`: the folder that holds `src-tauri/`, `.tool-versions` and `ios-project.test.sh`. The default is `desktop`. Use `.` for the repo root.
 - Input `what_to_test`: set to `true` to fill What to Test with the commit subjects of the push. The default is `false`.
-- Input `xcode`: the Xcode version on the runner. The default is `26.6`.
+- Input `xcode`: the Xcode version on the runner. The default is `27.2`.
 - Secrets: `APPLE_API_KEY`, `APPLE_API_ISSUER`, `APPLE_API_KEY_P8` (base64 of the `.p8`), `APPLE_DISTRIBUTION_P12` (base64 of the Apple Distribution `.p12`), `APPLE_DISTRIBUTION_P12_PASSWORD`.
 
 ### `macos-release.yml`

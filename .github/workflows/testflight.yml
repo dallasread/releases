@@ -16,11 +16,10 @@ on:
       project:
         type: string
         default: desktop
-      # The runners' Xcode 27 is a preview with a beta Xcode, which App Store Connect refuses.
-      # Move this when GitHub ships it as GA; every caller moves with it.
+      # Use the newest final Xcode on the xcode-27 runner; every caller moves with it.
       xcode:
         type: string
-        default: '26.6'
+        default: '27.2'
       # Set What to Test on the build from the commit subjects of the push (bin/what-to-test.sh).
       what_to_test:
         type: boolean
@@ -42,7 +41,7 @@ on:
 jobs:
   testflight:
     name: Build and upload
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
       APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
