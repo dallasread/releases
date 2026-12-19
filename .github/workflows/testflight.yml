@@ -51,7 +51,7 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: ${{ inputs.what_to_test && 0 || 1 }}
+          fetch-depth: ${{ inputs.what_to_test && '0' || '1' }}
 
       - name: Use Xcode ${{ inputs.xcode }}
         run: sudo xcode-select -s "/Applications/Xcode_${{ inputs.xcode }}.app"
