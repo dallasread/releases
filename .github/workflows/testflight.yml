@@ -21,6 +21,10 @@ on:
       xcode:
         type: string
         default: '26.6'
+      # Set What to Test on the build from the commit subjects of the push (bin/what-to-test.sh).
+      what_to_test:
+        type: boolean
+        default: false
     secrets:
       APPLE_API_KEY:
         required: true
@@ -46,6 +50,8 @@ jobs:
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ inputs.what_to_test && 0 || 1 }}
 
       - name: Use Xcode ${{ inputs.xcode }}
         run: sudo xcode-select -s "/Applications/Xcode_${{ inputs.xcode }}.app"
@@ -124,12 +130,35 @@ jobs:
             *[!0-9]*) echo "::error::The build number is still the version; Set Build Number did not land"; exit 1 ;;
           esac
           echo "path=$ipa" >> "$GITHUB_OUTPUT"
+          for key in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion; do
+            echo "$key=$(/usr/libexec/PlistBuddy -c "Print :$key" "$plist")" >> "$GITHUB_OUTPUT"
+          done
 
       - name: Upload to TestFlight
         working-directory: ${{ inputs.project }}/src-tauri
         run: |
           xcrun altool --upload-app -f "${{ steps.ipa.outputs.path }}" -t ios \
             --api-key "$APPLE_API_KEY" --api-issuer "$APPLE_API_ISSUER" --p8-file-path "$APPLE_API_KEY_PATH"
+
+      - name: Clone the release scripts
+        if: inputs.what_to_test
+        uses: actions/checkout@v4
+        with:
+          repository: dallasread/releases
+          ref: main
+          path: .releases
+
+      # The build has shipped by now, so a failure here warns and does not fail the job.
+      - name: Set What to Test
+        if: inputs.what_to_test
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          notes=$(.releases/bin/what-to-test.sh "$BEFORE")
+          printf '%s\n' "$notes"
+          printf '%s' "$notes" | ruby .releases/bin/set-what-to-test.rb \
+            "${{ steps.ipa.outputs.CFBundleIdentifier }}" "${{ steps.ipa.outputs.CFBundleShortVersionString }}" "${{ steps.ipa.outputs.CFBundleVersion }}"
 
       - name: Remove the signing keychain
         if: always()
